@@ -56,8 +56,8 @@ services:
       DB_HOST: db
       DB_PORT: 3306
       DB_DATABASE: tradehub
-      DB_USERNAME: haicon
-      DB_PASSWORD: HaiCon2508@
+      DB_USERNAME: duy
+      DB_PASSWORD: duy1580@
     command: >
       bash -lc "php artisan serve --host=0.0.0.0 --port=8000"
     restart: unless-stopped
@@ -68,8 +68,8 @@ services:
     container_name: tradehub-db
     environment:
       MYSQL_DATABASE: tradehub
-      MYSQL_USER: haicon
-      MYSQL_PASSWORD: HaiCon2508@
+      MYSQL_USER: duy
+      MYSQL_PASSWORD: duy1580@
       MYSQL_ROOT_PASSWORD: rootpass
     volumes:
       - db_data:/var/lib/mysql

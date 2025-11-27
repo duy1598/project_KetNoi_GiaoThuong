@@ -2,35 +2,21 @@
 
 namespace App\Providers;
 
-use App\Events\OrderCreated;
-use App\Events\PaymentSucceeded;
-use App\Events\ShipmentCreated;
-use App\Listeners\SendOrderNotifications;
-use App\Listeners\UpdateReports;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
 {
+    /**
+     * The event listener mappings for the application.
+     *
+     * Hiện tại module Discovery/Interactions (Duy) không đăng ký event nào bắt buộc.
+     */
     protected $listen = [
-        OrderCreated::class => [
-            UpdateReports::class,        // cập nhật báo cáo/tồn kho nếu cần
-            SendOrderNotifications::class,
-        ],
-        PaymentSucceeded::class => [
-            UpdateReports::class,
-            SendOrderNotifications::class,
-        ],
-        ShipmentCreated::class => [
-            UpdateReports::class,
-            SendOrderNotifications::class,
-        ],
-        \App\Events\OrderCreated::class => [
-        \App\Listeners\ReportOnOrderCreated::class,
-        ],
-        \App\Events\PaymentSucceeded::class => [
-            \App\Listeners\ReportOnPaymentSucceeded::class,
-        ],
+        // Trống: có thể bổ sung UserRegistered hoặc các event khác nếu cần sau này.
     ];
 
-    public function boot(): void {}
+    public function boot(): void
+    {
+        //
+    }
 }
